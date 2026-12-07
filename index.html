@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CivicRelief Hub — Open Agentic Community Relief Directory</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <p class="eyebrow">OPEN AGENTIC WEB · SOCIAL GOOD</p>
+        <h1>CivicRelief Hub</h1>
+        <p class="lead">
+          Browser-native community disaster preparedness &amp; relief directory. Query open shelters, check supply kits, and reserve pickup kits directly or via any conforming Open Agentic Web assistant using your own LLM key.
+        </p>
+      </div>
+    </header>
+
+    <main class="wrap layout">
+      <section class="card" aria-labelledby="shelters-heading">
+        <h2 id="shelters-heading">Open Community Shelters</h2>
+        <div id="shelter-list" class="grid"></div>
+      </section>
+
+      <section class="card" aria-labelledby="kits-heading">
+        <h2 id="kits-heading">Available Relief Supply Kits</h2>
+        <div id="kit-list" class="grid"></div>
+      </section>
+
+      <section class="card" aria-labelledby="request-heading">
+        <h2 id="request-heading">Current Supply Request (<span id="req-count">0</span> items)</h2>
+        <div id="request-items"></div>
+        <form id="request-form" class="req-form">
+          <label>
+            Recipient Name
+            <input id="req-name" type="text" required placeholder="e.g., Maria Santos" />
+          </label>
+          <label>
+            Pickup Shelter
+            <select id="req-shelter"></select>
+          </label>
+          <button type="submit" class="btn-primary">Submit Simulated Relief Request</button>
+        </form>
+        <div id="req-confirmation" class="notice" hidden></div>
+      </section>
+
+      <section class="card assistant-section" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask CivicRelief Assistant (Open Agentic Web Runtime)</h2>
+        <p id="assistant-status" class="muted">Loading in-browser agent runtime...</p>
+        <div id="agent-app"></div>
+      </section>
+    </main>
+
+    <dialog id="confirm-dialog" class="confirm-dialog">
+      <h3 id="confirm-title">Confirm Action</h3>
+      <p id="confirm-body"></p>
+      <div id="confirm-details" class="confirm-details"></div>
+      <div class="dialog-actions">
+        <button id="confirm-decline" type="button" class="btn-secondary">Cancel</button>
+        <button id="confirm-accept" type="button" class="btn-primary">Confirm</button>
+      </div>
+    </dialog>
+
+    <footer class="site-footer wrap">
+      <p>
+        Built for the Cognizant Open Agentic Web Challenge. Spec files:
+        <a href="./agent-manifest.json">agent-manifest.json</a> ·
+        <a href="./civic_relief_hub.network.json">civic_relief_hub.network.json</a> ·
+        <a href="./.well-known/nsdeploy-agent.json">.well-known/nsdeploy-agent.json</a>
+      </p>
+    </footer>
+
+    <script type="module" src="./script.js"></script>
+    <script type="module" src="./site.js"></script>
+  </body>
+</html>

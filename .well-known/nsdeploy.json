@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "civic_relief_hub",
+      "front_man": "civic_relief_assistant",
+      "aliases": [
+        "civic_relief_hub",
+        "civic_relief_assistant"
+      ],
+      "url": "civic_relief_hub"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

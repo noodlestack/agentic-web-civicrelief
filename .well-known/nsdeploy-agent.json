@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "civic_relief_hub",
+  "front_man": "civic_relief_assistant",
+  "available": false,
+  "reason": "Static browser-executed Open Agentic Web bundle."
+}

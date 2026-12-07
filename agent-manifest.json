@@ -1,0 +1,78 @@
+{
+  "brand": "CivicRelief Hub Assistant",
+  "networks": [
+    {
+      "name": "civic_relief_hub",
+      "front_man": "civic_relief_assistant",
+      "hocon": "./civic_relief_hub.network.json",
+      "description": "Query open emergency shelters, medical stations, and supply kits, and submit simulated community pickup requests.",
+      "tags": [
+        "agentified-website",
+        "social-good"
+      ],
+      "sample_queries": [
+        "Which open shelters are pet-friendly and have a medical station?",
+        "Add one 72-Hour Water Kit and one Solar First-Aid Pack to my request.",
+        "Submit my pickup request for Maria Santos at East Ridge Community Center."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only explicitly listed partner origins in allowed_peers plus page-local actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "civic_relief_hub",
+    "front_man": "civic_relief_assistant",
+    "available": false,
+    "reason": "Static browser-executed Open Agentic Web bundle."
+  },
+  "theme": {
+    "primary": "#1d4e89"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "civic_relief_hub",
+        "front_man": "civic_relief_assistant",
+        "aliases": [
+          "civic_relief_hub",
+          "civic_relief_assistant"
+        ],
+        "url": "civic_relief_hub"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_relief_state",
+      "add_kit_to_request",
+      "set_kit_quantities",
+      "submit_relief_request"
+    ]
+  }
+}
